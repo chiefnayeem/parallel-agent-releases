@@ -16,14 +16,27 @@ which resolves to the newest build automatically.
 | Windows | `.exe` |
 | Linux | `.AppImage`, `.deb` |
 
-## A note on signing
+## First launch
 
-These builds are not code-signed. macOS will say the app is from an
-unidentified developer — right-click the app and choose **Open** the
-first time. Windows SmartScreen will warn for the same reason; the
-installer is behind **More info → Run anyway**.
+These builds are not signed or notarised, so both macOS and Windows
+will warn about them. That is the absence of a certificate, not a
+judgement about the file.
 
-That is the absence of a certificate, not a judgement about the file.
+**macOS** says *"Apple could not verify ParallelAgent is free of
+malware"*. Open **System Settings → Privacy & Security**, scroll to the
+message about ParallelAgent, and click **Open Anyway**. You do this
+once.
+
+On macOS 14 and earlier you can instead right-click the app and choose
+**Open**. That shortcut was removed in macOS 15 (Sequoia), where the
+Privacy & Security route is the only one.
+
+**Windows** shows *"Windows protected your PC"*. Click **More info**,
+then **Run anyway**. Also once.
+
+**Linux** has no equivalent step. Mark the AppImage executable
+(`chmod +x`) and run it, or install the `.deb` with `apt install
+./parallelagent_*.deb`.
 
 ## Issues
 
